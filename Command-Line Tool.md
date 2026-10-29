@@ -20,6 +20,20 @@ Or run it from a checkout with `cargo run --bin carrel -- <command>`.
 | `carrel providers` | Lists the providers on this device (text models and text extraction), what each offers, and which Carrel would use. Providers are programs named `carrel-provider-<name>` beside `carrel` or on `PATH`; see [docs/providers.md](https://github.com/HannahARose/carrel/blob/dev/docs/providers.md). |
 | `carrel --version` | Prints the version and the archive format it writes. |
 
+## Providers on a Mac
+
+`carrel-provider-apple` gives Carrel Apple's native tools (so far, PDF text through PDFKit). Build and install it from the repository:
+
+```bash
+swift build -c release --package-path apple/CarrelProviders --product carrel-provider-apple
+```
+
+```bash
+cp apple/CarrelProviders/.build/release/carrel-provider-apple ~/.cargo/bin/
+```
+
+Then `carrel providers` lists it. Release builds will include it (#46).
+
 ## Which archive
 
 Commands use, in order:
