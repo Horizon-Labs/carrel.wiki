@@ -1,0 +1,49 @@
+The `carrel` command does everything the app does, with JSON output for scripts. v0.1 has the first commands; more arrive with each version.
+
+## Install from source
+
+```bash
+cargo install --path crates/carrel-cli
+```
+
+Or run it from a checkout with `cargo run --bin carrel -- <command>`.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `carrel init [PATH] [--name NAME]` | Creates an archive (in the current folder if no path is given) and records its first history commit. `--allow-existing-files` creates it in a folder that already has files; they become uncataloged. |
+| `carrel open [PATH]` | Chooses the archive to use when you run commands outside one. With no path, shows the current choice. |
+| `carrel status` | Summarizes the archive: identity and format, items by kind, cards with problems, the latest change and who is writing. |
+| `carrel show ITEM` | Shows an item's card. `ITEM` is the item's identifier, or the path of the item or its card (relative to the current folder or the archive root). |
+| `carrel log [-n COUNT]` | Lists recorded changes, newest first. |
+| `carrel --version` | Prints the version and the archive format it writes. |
+
+## Which archive
+
+Commands use, in order:
+
+1. `--archive PATH`;
+2. the archive containing the current folder;
+3. the archive chosen with `carrel open`.
+
+## Output for scripts
+
+Add `--json` to any command for one JSON value on standard output. On failure, `--json` prints `{"error": "…"}` to standard error.
+
+| Exit status | Meaning |
+| --- | --- |
+| 0 | Success |
+| 1 | The command failed (for example, no such item, or the archive is being changed by someone else) |
+| 2 | Usage mistake (unknown command or option) |
+
+## What it keeps on this device
+
+The CLI keeps two small files outside any archive, in `~/Library/Application Support/Carrel` on macOS or `~/.config/carrel` elsewhere (`$XDG_CONFIG_HOME` is respected). Set `CARREL_CONFIG_DIR` to use another folder, as the tests do.
+
+- `identity.json`: this device's identifier and the person using it, created on first use and recorded in every history commit.
+- `cli.json`: the archive chosen with `carrel open`.
+
+## Writing safely
+
+Commands that change an archive take the writer lock (`_System/writer.lock`, [FORMAT.md §8.4](https://github.com/HannahARose/carrel/blob/dev/FORMAT.md)) for as long as they write, so two programs never change it at once. `carrel status` shows who holds the lock. A lock file is only safe while one device uses the archive, so the CLI warns when an archive is in iCloud Drive or another synced folder.

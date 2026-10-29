@@ -5,6 +5,7 @@
 - [[Foundational Rules]]
 - [[Archive Format]]
 - [[Workflows]]
+- [[Command-Line Tool]]
 
 **Engineering**
 - [[Architecture]]
