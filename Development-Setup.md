@@ -1,0 +1,109 @@
+# Development Setup
+
+How to set up a Mac to build and work on Carrel. Steps marked **later** are only needed once the issue named next to them lands; this page is updated as they do.
+
+## Requirements
+
+| Requirement | Why |
+| --- | --- |
+| Mac with Apple silicon, macOS 27 or later | Foundation Models (on-device model) and MLX |
+| Apple Intelligence turned on | The on-device model is unavailable otherwise |
+| Xcode 27 | macOS 27 SDK, Swift 6.4, Foundation Models |
+| [Homebrew](https://brew.sh) | Installs the other tools |
+| A GitHub account | Issues, pull requests, the project board |
+
+## 1. Xcode
+
+1. Install Xcode 27 from the App Store or [Apple Developer](https://developer.apple.com/xcode/), open it once, and let it install its components.
+2. Point the command-line tools at it and accept the license:
+
+```bash
+sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+```
+
+```bash
+sudo xcodebuild -license accept
+```
+
+3. Check: `xcodebuild -version` prints Xcode 27, and `swift --version` prints Swift 6.4 or later.
+
+## 2. GitHub CLI and the repository
+
+```bash
+brew install gh
+```
+
+```bash
+gh auth login
+```
+
+```bash
+gh auth setup-git
+```
+
+`gh auth setup-git` lets plain `git push` over HTTPS use your GitHub CLI login. To work with the project board from the CLI, also run `gh auth refresh -s project`.
+
+Clone the repository. The default branch is `dev`; see [[Development Workflow]] for branches.
+
+```bash
+gh repo clone HannahARose/carrel
+```
+
+## 3. Rust
+
+Carrel uses `rustup` from Homebrew. Homebrew installs it "keg-only", so its directory has to be added to your `PATH`.
+
+```bash
+brew install rustup
+```
+
+Add this line to `~/.zshrc`, then open a new terminal window:
+
+```bash
+export PATH="/opt/homebrew/opt/rustup/bin:$HOME/.cargo/bin:$PATH"
+```
+
+Install the stable toolchain (includes `rustfmt` and `clippy`) and the Apple targets used for the universal CLI and the iOS framework:
+
+```bash
+rustup toolchain install stable --profile default
+```
+
+```bash
+rustup default stable
+```
+
+```bash
+rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-darwin
+```
+
+Updating: this `rustup` can't update itself. Use `brew upgrade rustup` for rustup and `rustup update` for toolchains. Once the workspace exists, a `rust-toolchain.toml` in the repository pins the exact version and `rustup` picks it up automatically ([#11](https://github.com/HannahARose/carrel/issues/11)).
+
+## 4. Check the setup
+
+```bash
+rustc --version && cargo clippy --version && rustfmt --version
+```
+
+```bash
+xcodebuild -version && swift --version
+```
+
+```bash
+gh auth status
+```
+
+## 5. Tools added later
+
+| Tool | Install | Needed from |
+| --- | --- | --- |
+| `cargo-nextest` (test runner) | `brew install cargo-nextest` | Rust workspace and CI, [#11](https://github.com/HannahARose/carrel/issues/11) |
+| `cargo-deny` (dependency checks) | `brew install cargo-deny` | [#40](https://github.com/HannahARose/carrel/issues/40) |
+| `uniffi-bindgen` (Swift bindings) | built from the workspace | [#20](https://github.com/HannahARose/carrel/issues/20) |
+| SwiftLint | `brew install swiftlint` | [#44](https://github.com/HannahARose/carrel/issues/44) |
+| Kopia (backups) | `brew install kopia` | [#32](https://github.com/HannahARose/carrel/issues/32), v0.2 |
+| A local MLX model (about 15–20 GB) | downloaded by Carrel's model settings | [#24](https://github.com/HannahARose/carrel/issues/24), v0.2 |
+
+## Privacy while developing
+
+Use the public fixtures in the repository for tests. Never commit, attach or paste private documents; describe them in issues instead.

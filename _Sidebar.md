@@ -12,4 +12,5 @@
 
 **Project**
 - [[Roadmap]]
+- [[Development Setup]]
 - [[Development Workflow]]

@@ -15,7 +15,8 @@ Carrel is a native app for macOS, iPadOS and iOS that ingests, catalogs, organiz
 | [[Architecture]] | Rust core, Swift apps, CLI, background agent, sync |
 | [[Models and Privacy]] | Model tiers, device scaling and the privacy filter |
 | [[Roadmap]] | Releases, phases and what is deferred |
-| [[Development Workflow]] | Issues, the project board, branches and pull requests |
+| [[Development Setup]] | Setting up a Mac to build Carrel: Xcode, GitHub CLI, Rust |
+| [[Development Workflow]] | Issues, the project board, branches, pull requests and versioning |
 
 ## Links
 
