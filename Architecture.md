@@ -6,7 +6,7 @@
 | --- | --- |
 | **Rust core** (`carrel-core`) | Archive format, cards, manifests, history (libgit2), coordinator logic, design documents, ingest, restructure and checkout logic. Portable: builds and is tested on macOS, Linux and Windows. Shared by every app and the CLI. |
 | **FFI layer** (`carrel-ffi`) | UniFFI-generated Swift bindings; the core ships as an XCFramework. |
-| **Providers** | Separate programs that give the core platform-dependent capabilities (text models, text extraction, OCR, embeddings) over a small JSON protocol on standard input and output. See below. |
+| **Providers** | Separate programs, named `carrel-provider-<name>`, that give the core platform-dependent capabilities (text models, text extraction, OCR, embeddings) over a small JSON protocol on standard input and output: [docs/providers.md](https://github.com/HannahARose/carrel/blob/dev/docs/providers.md). See below. |
 | **Swift integrations** | Apple-only features the apps need beyond providers, called through UniFFI callback interfaces: CloudKit, file coordination and watching, Spotlight, App Intents, Finder integration. |
 | **SwiftUI apps** | macOS, iPadOS and iOS. |
 | **Background agent** (Mac) | A login item that owns models, the CloudKit lock, the backup schedule and file watching, so work sessions are tracked even when the app is closed. The app and CLI are its clients. |
@@ -18,7 +18,7 @@
 
 Each platform-dependent capability is an interface in the core with several providers behind it. Carrel uses native tools wherever they're available, and loads portable ones where they aren't.
 
-| Capability | Apple (`carrel-apple`) | Windows (`carrel-windows`, later) | Portable, any platform |
+| Capability | Apple (`carrel-provider-apple`) | Windows (`carrel-provider-windows`, later) | Portable, any platform |
 | --- | --- | --- | --- |
 | Text model | Foundation Models; MLX for larger local models | Windows AI APIs (Phi Silica), Foundry Local | llama.cpp |
 | PDF text | PDFKit | none | A Rust PDF reader |

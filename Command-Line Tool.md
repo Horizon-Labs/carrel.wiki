@@ -17,6 +17,7 @@ Or run it from a checkout with `cargo run --bin carrel -- <command>`.
 | `carrel status` | Summarizes the archive: identity and format, items by kind, cards with problems, the latest change and who is writing. |
 | `carrel show ITEM` | Shows an item's card. `ITEM` is the item's identifier, or the path of the item or its card (relative to the current folder or the archive root). |
 | `carrel log [-n COUNT]` | Lists recorded changes, newest first. |
+| `carrel providers` | Lists the providers on this device (text models and text extraction), what each offers, and which Carrel would use. Providers are programs named `carrel-provider-<name>` beside `carrel` or on `PATH`; see [docs/providers.md](https://github.com/HannahARose/carrel/blob/dev/docs/providers.md). |
 | `carrel --version` | Prints the version and the archive format it writes. |
 
 ## Which archive
