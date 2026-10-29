@@ -1,6 +1,8 @@
 # Archive Format
 
-An archive is an ordinary folder of collections, items and Markdown cards, plus a visible `_System` folder. The archive root is also an Obsidian vault. The authoritative spec will be `FORMAT.md` in the repository ([#9](https://github.com/HannahARose/carrel/issues/9)); this page is the overview.
+An archive is an ordinary folder of collections, items and Markdown cards, plus a visible `_System` folder. The archive root is also an Obsidian vault.
+
+**The authoritative specification is [FORMAT.md](https://github.com/HannahARose/carrel/blob/dev/FORMAT.md)** (v1.0 draft, CC BY 4.0). This page is a short overview; where they differ, FORMAT.md wins.
 
 ```
 Archive/                              ← archive root = Obsidian vault
@@ -20,8 +22,10 @@ Archive/                              ← archive root = Obsidian vault
       Paper.pdf
       Paper.pdf.md                    ← card for a loose file
   _System/
-    archive.json  FORMAT.md  glossary.md  rules/  tags/
-    history/  inbox/<device-id>/  tasks/  devices/  proposals/
+    archive.json  settings.json  FORMAT.md  glossary.md  rules/
+    manifests/                        ← per-item file lists with SHA-256 checksums
+    history.git/                      ← metadata history (git), work tree = archive root
+    inbox/<device-id>/  queue/  devices/<device-id>/
     index/                            ← search embeddings, tagged with model ID
     cache.nosync/                     ← rebuildable, not synced by iCloud
   .obsidian/
@@ -38,9 +42,9 @@ Archive/                              ← archive root = Obsidian vault
 
 ## Cards
 
-- Every item has a card beside it: `example-repo.md` next to `example-repo/`, `Paper.pdf.md` next to `Paper.pdf`. Nothing is written inside sealed bundles.
-- **Frontmatter is app-owned, the body is the owner's.** Fields include `id`, `kind`, `collection`, `dates`, `location`, `tags`, typed `links`, `sensitivity`, `sealed`, `checksum_manifest`, `checked_out` and `generated_by`.
-- History lives in the card as a History section of dated work-session entries. Auto-generated entries are marked pending until approved.
+- Every item has a card beside it: `example-repo.md` next to `example-repo/`, `Paper.pdf.md` next to `Paper.pdf` (or `name.card.md` if the plain name is taken). A file is a card only if its frontmatter starts with `carrel: card`. Nothing is written inside sealed bundles.
+- **Frontmatter is app-owned, the body is the owner's.** Fields include `id` (UUIDv7), `kind`, `title`, `item`, `summary`, `tags`, typed `links`, `dates`, `sensitivity`, `sealed`, `checksum`, `manifest`, `checked_out` and `generated`. Unknown fields are always preserved.
+- Programs write in the body only inside managed sections marked with HTML comments, such as `<!-- carrel:history -->`. The History section holds dated work-session entries; auto-generated entries are pending callouts until approved.
 - Links between cards are standard relative Markdown links; Carrel rewrites them when items move.
 
 ## Design documents
