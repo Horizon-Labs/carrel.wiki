@@ -12,7 +12,7 @@ Or run it from a checkout with `cargo run --bin carrel -- <command>`.
 
 | Command | What it does |
 | --- | --- |
-| `carrel init [PATH] [--name NAME]` | Creates an archive (in the current folder if no path is given) and records its first history commit. `--allow-existing-files` creates it in a folder that already has files; they become uncataloged. |
+| `carrel init [PATH] [--name NAME]` | Creates an archive (in the current folder if no path is given) and records its first history commit. `--allow-existing-files` creates it in a folder that already has files; they become uncataloged. Run inside an existing archive that has no history yet, such as one made by hand or by another program, it starts the history instead. |
 | `carrel open [PATH]` | Chooses the archive to use when you run commands outside one. With no path, shows the current choice. |
 | `carrel status` | Summarizes the archive: identity and format, items by kind, cards with problems, the latest change and who is writing. |
 | `carrel show ITEM` | Shows an item's card. `ITEM` is the item's identifier, or the path of the item or its card (relative to the current folder or the archive root). |
