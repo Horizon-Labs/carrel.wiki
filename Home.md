@@ -20,4 +20,4 @@ Carrel is a native app for macOS, iPadOS and iOS that ingests, catalogs, organiz
 
 ## Links
 
-- [Issues](https://github.com/HannahARose/carrel/issues) · [Project board](https://github.com/users/HannahARose/projects/2) · [Milestones](https://github.com/HannahARose/carrel/milestones)
+- [Code documentation](https://hrose.me/carrel/) · [Issues](https://github.com/HannahARose/carrel/issues) · [Project board](https://github.com/users/HannahARose/projects/2) · [Milestones](https://github.com/HannahARose/carrel/milestones)

@@ -10,6 +10,7 @@ All project management happens on GitHub.
 | **Project board** | [Carrel](https://github.com/users/HannahARose/projects/2): Status (Backlog, Ready, In progress, In review, Done), Priority, Size and Milestone, with All issues, Board, Roadmap and Road to 1.0 views |
 | **Pull requests** | Every change, linked to its issue |
 | **Wiki** | Design and reference documentation (this wiki) |
+| **GitHub Pages** | [Code documentation](https://hrose.me/carrel/) for every crate, rebuilt from `dev` on each change |
 
 ## Branches
 
