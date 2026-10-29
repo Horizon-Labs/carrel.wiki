@@ -34,6 +34,16 @@ cp apple/CarrelProviders/.build/release/carrel-provider-apple ~/.cargo/bin/
 
 Then `carrel providers` lists it. Release builds will include it (#46).
 
+## Local open models (any platform)
+
+`carrel-provider-llama` runs open models through llama.cpp on macOS, Linux and Windows. Building it needs `cmake` (`brew install cmake` on a Mac):
+
+```bash
+cargo install --path crates/carrel-provider-llama --locked
+```
+
+Put a `.gguf` model in Carrel's models folder (`~/Library/Application Support/Carrel/models` on macOS, `~/.config/carrel/models` elsewhere, or `CARREL_MODELS_DIR`); `carrel providers` then lists it. A small instruct model such as Qwen2.5 0.5B Instruct (about 470 MB) is enough to try it. On a Mac with Apple Intelligence, Apple's model stays first (priority 100 against 50), and llama.cpp takes over what it can't handle.
+
 ## Which archive
 
 Commands use, in order:
