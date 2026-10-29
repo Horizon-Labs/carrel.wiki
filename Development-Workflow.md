@@ -6,8 +6,8 @@ All project management happens on GitHub.
 | --- | --- |
 | **Issues** | Bugs, features, tasks, research and open questions, using the issue forms. Each roadmap phase has an epic; work items are its sub-issues. |
 | **Labels** | `type:` (bug, feature, docs, task, question, research, epic), `area:` (part of Carrel), `priority:` (p0–p2), `status:` (needs design, blocked) |
-| **Milestones** | Releases: v1.0, Beta 2, Beta 3 |
-| **Project board** | [Carrel](https://github.com/users/HannahARose/projects/2): Status (Backlog, Ready, In progress, In review, Done), Phase, Priority and Size, with All issues, Board, Roadmap and v1.0 views |
+| **Milestones** | One per version (v0.1 … v3.1); see [[Roadmap]] |
+| **Project board** | [Carrel](https://github.com/users/HannahARose/projects/2): Status (Backlog, Ready, In progress, In review, Done), Priority, Size and Milestone, with All issues, Board, Roadmap and Road to 1.0 views |
 | **Pull requests** | Every change, linked to its issue |
 | **Wiki** | Design and reference documentation (this wiki) |
 
@@ -28,6 +28,22 @@ All project management happens on GitHub.
 2. Move it to **In progress** on the board and branch from `dev`.
 3. Open a pull request into `dev` (`Closes #N`); the board shows it **In review**.
 4. Squash-merge; the issue closes and moves to **Done**.
-5. Release by merging `dev` into `main` and tagging the merge commit.
+5. Release by merging `dev` into `main` and tagging the merge commit (`v0.1.0`).
+
+## Versioning
+
+Versions are `MAJOR.MINOR.PATCH`, numbered by how much the app changes for the person using it, the way iOS versions are:
+
+| Part | When it goes up | Example |
+| --- | --- | --- |
+| **MAJOR** | A large change in how you use Carrel | 2.0 adds iCloud, iPad and iPhone |
+| **MINOR** | A smaller feature | 1.2 adds restructure proposals |
+| **PATCH** | Bug fixes only | 1.2.1 |
+
+- **0.x until the first working version.** Each 0.x minor completes one roadmap phase, and anything may change between them. 1.0 is the first release meant for daily use.
+- **Pre-releases** add a suffix: `-alpha.N` for early builds, `-beta.N` for feature-complete builds (TestFlight builds are betas), `-rc.N` for release candidates, for example `1.0.0-rc.2`.
+- **One version for everything:** the apps and the CLI share the version in the Cargo workspace; the Apple build number increases with every TestFlight or App Store build.
+- **The archive format is versioned separately** in `FORMAT.md` and aims never to break compatibility, so app versions say nothing about format changes.
+- Releases are tagged `vMAJOR.MINOR.PATCH` on `main`, each with GitHub release notes.
 
 See also `CONTRIBUTING.md` in the repository.
