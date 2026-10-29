@@ -77,7 +77,7 @@ rustup default stable
 rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-darwin
 ```
 
-The repository's `rust-toolchain.toml` pins the exact Rust version (currently 1.99.1); the first `cargo` command inside the repository installs it automatically. Updating: this `rustup` can't update itself, so use `brew upgrade rustup` for rustup and `rustup update` for toolchains.
+The repository's `rust-toolchain.toml` pins the exact Rust version (currently 1.99.1); the first `cargo` command inside the repository installs it automatically. Targets belong to a toolchain, so run the `rustup target add` command again from inside the repository to add them to the pinned one. Updating: this `rustup` can't update itself, so use `brew upgrade rustup` for rustup and `rustup update` for toolchains.
 
 ## 4. Build and test
 
@@ -104,6 +104,30 @@ cargo run --bin carrel -- --version
 ```
 
 `cargo fmt --all` fixes formatting. To try the CLI without touching your own identity and settings, set `CARREL_CONFIG_DIR` to a scratch folder (see [[Command-Line Tool]]). The workspace has three crates under `crates/`: `carrel-core` (the library), `carrel-cli` (the `carrel` binary) and `carrel-ffi` (Swift bindings).
+
+### The Swift package
+
+`apple/CarrelKit` is a Swift package over the core: `CarrelFFI.xcframework` (built from `crates/carrel-ffi` with UniFFI), the generated Swift bindings, Swift tests, and `CarrelPoC`, a minimal SwiftUI app. The framework and bindings are built, not committed, so build them first and again after changing `carrel-ffi`:
+
+```bash
+PROFILE=dev scripts/build-xcframework.sh
+```
+
+Leave out `PROFILE=dev` for a smaller, optimized release build. Then, from `apple/CarrelKit`:
+
+```bash
+swift test
+```
+
+```bash
+swift run CarrelPoC ../../fixtures/sample-archive
+```
+
+```bash
+xcodebuild -scheme CarrelKit -destination 'generic/platform=iOS Simulator' -derivedDataPath .build/xcode build
+```
+
+The app's Describe button asks Apple's on-device model (Foundation Models, macOS 26 and later with Apple Intelligence turned on) to describe the archive through Rust. Without it, a stand-in that only counts is used.
 
 ## 5. Check the setup
 
