@@ -21,7 +21,7 @@ All project management happens on GitHub.
 | `feat/*`, `fix/*`, `docs/*`, `chore/*`, `research/*` | One change each, short-lived | Branched from `dev`, deleted after merge |
 | `hotfix/*` | Urgent fix to a release | Branched from `main`, merged into `main`, then `main` merged back into `dev` |
 
-`main` and `dev` are protected by rulesets: pull requests required, force-pushes and deletion blocked, review threads resolved before merge. The **CI passed** check is required: it covers formatting, clippy, tests and doctests on macOS and Linux, a docs build that fails on broken doc links, and the Swift package (XCFramework build, Swift tests, iOS Simulator build). On `dev`, **Linked issue** is required too: the pull request must say which issue it is for. Auto-merge is allowed.
+`main` and `dev` are protected by rulesets: pull requests required, force-pushes and deletion blocked, review threads resolved before merge. The **CI passed** check is required: it covers formatting, clippy, tests and doctests on macOS and Linux, a docs build that fails on broken doc links, the Swift package (XCFramework build, Swift tests, iOS Simulator build), dependency checks with `cargo-deny` (vulnerabilities, unmaintained crates, licenses and sources, as set in `deny.toml`), and a security audit of the workflows with zizmor. CI also runs weekly, so new advisories against existing dependencies show up. On `dev`, **Linked issue** is required too: the pull request must say which issue it is for. Auto-merge is allowed.
 
 ## Flow
 
@@ -35,11 +35,20 @@ All project management happens on GitHub.
 
 | Workflow | What it does |
 | --- | --- |
-| **Project board** (`project.yml`) | Adds new issues to the board in **Backlog**. Moves pull requests and the issues they close to **In review** when opened (**In progress** for drafts) and to **Done** when merged; an issue closed as completed moves to **Done**. **Ready** and **In progress** are otherwise set by hand. |
+| **Project board** (`project.yml`) | Pull requests from forks get no secrets, so they're moved by hand. Adds new issues to the board in **Backlog**. Moves pull requests and the issues they close to **In review** when opened (**In progress** for drafts) and to **Done** when merged; an issue closed as completed moves to **Done**. **Ready** and **In progress** are otherwise set by hand. |
 | **Labeler** (`labeler.yml`) | Adds `area:` labels to pull requests from the paths they change, as listed in `.github/labeler.yml`. |
+| **Dependabot** (`.github/dependabot.yml`) | Weekly pull requests into `dev` updating Rust crates and GitHub Actions: minor and patch updates grouped, major ones separately, each release at least a week old. Its pull requests are exempt from **Linked issue**. |
 | **Pull request checks** (`pr-checks.yml`) | **Linked issue:** fails unless the description has `Closes`/`Fixes`/`Resolves`, `Part of` or `Refs` followed by an issue number, or the sidebar links an issue. Bots are exempt. |
 
 The repository's own token can't edit a user's project, so the board workflow uses a `PROJECT_TOKEN` repository secret: a classic personal access token with only the `project` scope. Without the secret it does nothing and says so in the run's log. To set it up, create the token at [github.com/settings/tokens](https://github.com/settings/tokens), then add it under the repository's **Settings → Secrets and variables → Actions** as `PROJECT_TOKEN`.
+
+### Rules for workflows
+
+- Pin every action to a full commit SHA, with its version in a comment (`uses: owner/action@<sha> # v1.2.3`). Dependabot keeps them current.
+- Grant only the permissions a job needs, at the job level where they differ, with a comment saying why.
+- Pass event data to scripts through `env:`, never by expanding `${{ }}` inside `run:`.
+- Avoid `pull_request_target`; the labeler is the exception, since it runs no code from the pull request.
+- Run `zizmor .` and `actionlint` before pushing a workflow change; CI runs zizmor too.
 
 ## Versioning
 

@@ -147,8 +147,9 @@ gh auth status
 
 | Tool | Install | Needed from |
 | --- | --- | --- |
-| `cargo-deny` (dependency checks) | `brew install cargo-deny` | [#40](https://github.com/HannahARose/carrel/issues/40) |
-| `uniffi-bindgen` (Swift bindings) | built from the workspace | [#20](https://github.com/HannahARose/carrel/issues/20) |
+| `cargo-deny` (dependency checks: `cargo deny check`) | `brew install cargo-deny` | [#40](https://github.com/HannahARose/carrel/issues/40) |
+| `zizmor` and `actionlint` (workflow checks: `zizmor .` and `actionlint`) | `brew install zizmor actionlint` | [#40](https://github.com/HannahARose/carrel/issues/40) |
+| `uniffi-bindgen` (Swift bindings) | built from the workspace by `scripts/build-xcframework.sh` | [#20](https://github.com/HannahARose/carrel/issues/20) |
 | SwiftLint | `brew install swiftlint` | [#44](https://github.com/HannahARose/carrel/issues/44) |
 | Kopia (backups) | `brew install kopia` | [#32](https://github.com/HannahARose/carrel/issues/32), v0.2 |
 | A local MLX model (about 15–20 GB) | downloaded by Carrel's model settings | [#24](https://github.com/HannahARose/carrel/issues/24), v0.2 |
