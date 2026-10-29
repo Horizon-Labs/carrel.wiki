@@ -5,12 +5,12 @@
 | Tier | What it is | Where data goes |
 | --- | --- | --- |
 | 0. Built-in tools | Text extraction, OCR, git, checksums, embeddings, clustering, rules | On device |
-| 1. Apple on-device | Foundation Models `SystemLanguageModel` | On device |
-| 2. Local open model | MLX on Macs that can run it, loaded on demand | On device |
+| 1. Platform on-device model | Apple's Foundation Models; on Windows, the Windows AI APIs (later) | On device |
+| 2. Local open model | MLX on Apple-silicon Macs that can run it; llama.cpp everywhere else; loaded on demand | On device |
 | 3. Private Cloud Compute | Apple's attested cloud model | Minimized information only, opt-in |
 | 4. External providers | Any provider, with presets for common ones | Minimized information only, opt-in |
 
-v1 uses tiers 0–2 only.
+v1 uses tiers 0–2 only. Every tier is reached through a provider ([[Architecture#providers]]), so the same tasks run on any platform with whatever tools it has.
 
 ## Device scaling
 
