@@ -28,6 +28,7 @@ All project management happens on GitHub.
 1. Open or pick an issue; settle design first if it is labeled `status: needs design`.
 2. Move it to **In progress** on the board and branch from `dev`.
 3. Open a pull request into `dev` with `Closes #N` (or `Part of #N` for a piece of a larger issue) in the description. The pull request and its issue move to **In review**, or **In progress** while it is a draft, and it gets `area:` labels from the files it changes.
+   Title it as a short imperative sentence saying what changes ("Add the first carrel commands: init, open, status, show and log"): no `feat:`-style prefix and no issue number, since squash merging makes the title the commit message on `dev`. Labels already record the kind and area, and the description links the issue, so the title is only checked in review, not by CI.
 4. Squash-merge once "CI passed" succeeds, or turn on auto-merge so GitHub merges it the moment it does; the issue closes, and both move to **Done**.
 5. Release by merging `dev` into `main` and tagging the merge commit (`v0.1.0`).
 
@@ -37,6 +38,7 @@ All project management happens on GitHub.
 | --- | --- |
 | **Project board** (`project.yml`) | Pull requests from forks get no secrets, so they're moved by hand. Adds new issues to the board in **Backlog**. Moves pull requests and the issues they close to **In review** when opened (**In progress** for drafts) and to **Done** when merged; an issue closed as completed moves to **Done**. **Ready** and **In progress** are otherwise set by hand. |
 | **Labeler** (`labeler.yml`) | Adds `area:` labels to pull requests from the paths they change, as listed in `.github/labeler.yml`. |
+| **Docs hygiene** (in `ci.yml`) | Spell check with typos (`_typos.toml`), Markdown lint with markdownlint-cli2 (`.markdownlint-cli2.yaml`; the sample archive is left out) and a link check with lychee. On pull requests the link check covers only links within the repository; the weekly run checks external links too. |
 | **Dependabot** (`.github/dependabot.yml`) | Weekly pull requests into `dev` updating Rust crates and GitHub Actions: minor and patch updates grouped, major ones separately, each release at least a week old. Its pull requests are exempt from **Linked issue**. |
 | **Pull request checks** (`pr-checks.yml`) | **Linked issue:** fails unless the description has `Closes`/`Fixes`/`Resolves`, `Part of` or `Refs` followed by an issue number, or the sidebar links an issue. Bots are exempt. |
 

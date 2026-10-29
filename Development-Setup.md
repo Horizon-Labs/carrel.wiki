@@ -149,6 +149,7 @@ gh auth status
 | --- | --- | --- |
 | `cargo-deny` (dependency checks: `cargo deny check`) | `brew install cargo-deny` | [#40](https://github.com/HannahARose/carrel/issues/40) |
 | `zizmor` and `actionlint` (workflow checks: `zizmor .` and `actionlint`) | `brew install zizmor actionlint` | [#40](https://github.com/HannahARose/carrel/issues/40) |
+| `typos`, `markdownlint-cli2` and `lychee` (docs checks: `typos`, `markdownlint-cli2`, `lychee --offline README.md FORMAT.md`) | `brew install typos-cli markdownlint-cli2 lychee` | [#41](https://github.com/HannahARose/carrel/issues/41) |
 | `uniffi-bindgen` (Swift bindings) | built from the workspace by `scripts/build-xcframework.sh` | [#20](https://github.com/HannahARose/carrel/issues/20) |
 | SwiftLint | `brew install swiftlint` | [#44](https://github.com/HannahARose/carrel/issues/44) |
 | Kopia (backups) | `brew install kopia` | [#32](https://github.com/HannahARose/carrel/issues/32), v0.2 |
