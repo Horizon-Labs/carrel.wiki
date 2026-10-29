@@ -41,7 +41,7 @@ gh auth login
 gh auth setup-git
 ```
 
-`gh auth setup-git` lets plain `git push` over HTTPS use your GitHub CLI login. To work with the project board from the CLI, also run `gh auth refresh -s project`.
+`gh auth setup-git` lets plain `git push` over HTTPS use your GitHub CLI login. To work with the project board from the CLI, and to push changes to GitHub Actions workflows, also run `gh auth refresh -s project,workflow`.
 
 Clone the repository. The default branch is `dev`; see [[Development Workflow]] for branches.
 
@@ -77,9 +77,31 @@ rustup default stable
 rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-darwin
 ```
 
-Updating: this `rustup` can't update itself. Use `brew upgrade rustup` for rustup and `rustup update` for toolchains. Once the workspace exists, a `rust-toolchain.toml` in the repository pins the exact version and `rustup` picks it up automatically ([#11](https://github.com/HannahARose/carrel/issues/11)).
+The repository's `rust-toolchain.toml` pins the exact Rust version (currently 1.99.1); the first `cargo` command inside the repository installs it automatically. Updating: this `rustup` can't update itself, so use `brew upgrade rustup` for rustup and `rustup update` for toolchains.
 
-## 4. Check the setup
+## 4. Build and test
+
+From the repository root, these are the same checks CI runs on every pull request:
+
+```bash
+cargo fmt --all --check
+```
+
+```bash
+cargo clippy --workspace --all-targets -- -D warnings
+```
+
+```bash
+cargo test --workspace --all-targets
+```
+
+```bash
+cargo run --bin carrel -- --version
+```
+
+`cargo fmt --all` fixes formatting. The workspace has three crates under `crates/`: `carrel-core` (the library), `carrel-cli` (the `carrel` binary) and `carrel-ffi` (Swift bindings).
+
+## 5. Check the setup
 
 ```bash
 rustc --version && cargo clippy --version && rustfmt --version
@@ -93,11 +115,10 @@ xcodebuild -version && swift --version
 gh auth status
 ```
 
-## 5. Tools added later
+## 6. Tools added later
 
 | Tool | Install | Needed from |
 | --- | --- | --- |
-| `cargo-nextest` (test runner) | `brew install cargo-nextest` | Rust workspace and CI, [#11](https://github.com/HannahARose/carrel/issues/11) |
 | `cargo-deny` (dependency checks) | `brew install cargo-deny` | [#40](https://github.com/HannahARose/carrel/issues/40) |
 | `uniffi-bindgen` (Swift bindings) | built from the workspace | [#20](https://github.com/HannahARose/carrel/issues/20) |
 | SwiftLint | `brew install swiftlint` | [#44](https://github.com/HannahARose/carrel/issues/44) |
