@@ -54,6 +54,8 @@ Archive/                              ← archive root = Obsidian vault
 
 Models read the design documents along an item's path before filing anything.
 
+**Navigation:** `ARCHIVE.md` links every top-level collection, and each `_collection.md` links up to its parent and down to its subcollections and cards, so the whole archive can be browsed by following links from `ARCHIVE.md`. Subcollections inherit their ancestors' tag vocabularies and should stay within three levels of the root.
+
 ## What lives outside the archive
 
 The backup password (Keychain), per-device display preferences, and model files (re-downloadable). Everything else needed to continue on a new computer is inside the archive.
