@@ -96,6 +96,10 @@ cargo test --workspace --all-targets
 ```
 
 ```bash
+RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --document-private-items
+```
+
+```bash
 cargo run --bin carrel -- --version
 ```
 

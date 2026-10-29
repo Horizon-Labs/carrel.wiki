@@ -20,14 +20,14 @@ All project management happens on GitHub.
 | `feat/*`, `fix/*`, `docs/*`, `chore/*`, `research/*` | One change each, short-lived | Branched from `dev`, deleted after merge |
 | `hotfix/*` | Urgent fix to a release | Branched from `main`, merged into `main`, then `main` merged back into `dev` |
 
-`main` and `dev` are protected by rulesets: pull requests required, force-pushes and deletion blocked, review threads resolved before merge. CI checks become required once CI exists ([#11](https://github.com/HannahARose/carrel/issues/11)).
+`main` and `dev` are protected by rulesets: pull requests required, force-pushes and deletion blocked, review threads resolved before merge. The **CI passed** check is required: it covers formatting, clippy, tests and doctests on macOS and Linux, and a docs build that fails on broken doc links. Auto-merge is allowed.
 
 ## Flow
 
 1. Open or pick an issue; settle design first if it is labeled `status: needs design`.
 2. Move it to **In progress** on the board and branch from `dev`.
 3. Open a pull request into `dev` (`Closes #N`); the board shows it **In review**.
-4. Squash-merge; the issue closes and moves to **Done**.
+4. Squash-merge once "CI passed" succeeds, or turn on auto-merge so GitHub merges it the moment it does; the issue closes and moves to **Done**.
 5. Release by merging `dev` into `main` and tagging the merge commit (`v0.1.0`).
 
 ## Versioning
