@@ -22,7 +22,7 @@ Or run it from a checkout with `cargo run --bin carrel -- <command>`.
 
 ## Providers on a Mac
 
-`carrel-provider-apple` gives Carrel Apple's native tools: so far, Apple's on-device model and PDF text through PDFKit. Build and install it from the repository:
+`carrel-provider-apple` gives Carrel Apple's native tools: so far, Apple's on-device model, PDF text through PDFKit, and OCR for images and scans through Vision. Build and install it from the repository:
 
 ```bash
 swift build -c release --package-path apple/CarrelProviders --product carrel-provider-apple
