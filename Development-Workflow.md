@@ -21,15 +21,25 @@ All project management happens on GitHub.
 | `feat/*`, `fix/*`, `docs/*`, `chore/*`, `research/*` | One change each, short-lived | Branched from `dev`, deleted after merge |
 | `hotfix/*` | Urgent fix to a release | Branched from `main`, merged into `main`, then `main` merged back into `dev` |
 
-`main` and `dev` are protected by rulesets: pull requests required, force-pushes and deletion blocked, review threads resolved before merge. The **CI passed** check is required: it covers formatting, clippy, tests and doctests on macOS and Linux, and a docs build that fails on broken doc links. Auto-merge is allowed.
+`main` and `dev` are protected by rulesets: pull requests required, force-pushes and deletion blocked, review threads resolved before merge. The **CI passed** check is required: it covers formatting, clippy, tests and doctests on macOS and Linux, a docs build that fails on broken doc links, and the Swift package (XCFramework build, Swift tests, iOS Simulator build). On `dev`, **Linked issue** is required too: the pull request must say which issue it is for. Auto-merge is allowed.
 
 ## Flow
 
 1. Open or pick an issue; settle design first if it is labeled `status: needs design`.
 2. Move it to **In progress** on the board and branch from `dev`.
-3. Open a pull request into `dev` (`Closes #N`); the board shows it **In review**.
-4. Squash-merge once "CI passed" succeeds, or turn on auto-merge so GitHub merges it the moment it does; the issue closes and moves to **Done**.
+3. Open a pull request into `dev` with `Closes #N` (or `Part of #N` for a piece of a larger issue) in the description. The pull request and its issue move to **In review**, or **In progress** while it is a draft, and it gets `area:` labels from the files it changes.
+4. Squash-merge once "CI passed" succeeds, or turn on auto-merge so GitHub merges it the moment it does; the issue closes, and both move to **Done**.
 5. Release by merging `dev` into `main` and tagging the merge commit (`v0.1.0`).
+
+## Automation
+
+| Workflow | What it does |
+| --- | --- |
+| **Project board** (`project.yml`) | Adds new issues to the board in **Backlog**. Moves pull requests and the issues they close to **In review** when opened (**In progress** for drafts) and to **Done** when merged; an issue closed as completed moves to **Done**. **Ready** and **In progress** are otherwise set by hand. |
+| **Labeler** (`labeler.yml`) | Adds `area:` labels to pull requests from the paths they change, as listed in `.github/labeler.yml`. |
+| **Pull request checks** (`pr-checks.yml`) | **Linked issue:** fails unless the description has `Closes`/`Fixes`/`Resolves`, `Part of` or `Refs` followed by an issue number, or the sidebar links an issue. Bots are exempt. |
+
+The repository's own token can't edit a user's project, so the board workflow uses a `PROJECT_TOKEN` repository secret: a classic personal access token with only the `project` scope. Without the secret it does nothing and says so in the run's log. To set it up, create the token at [github.com/settings/tokens](https://github.com/settings/tokens), then add it under the repository's **Settings → Secrets and variables → Actions** as `PROJECT_TOKEN`.
 
 ## Versioning
 
