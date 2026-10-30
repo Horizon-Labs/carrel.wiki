@@ -1,14 +1,21 @@
 **[[Home]]**
 
+**Using Carrel**
+- [[Getting Started]]
+- [[User Guide]]
+- [[Command-Line Tool]]
+
 **Design**
 - [[Design Principles]]
 - [[Foundational Rules]]
 - [[Archive Format]]
 - [[Workflows]]
-- [[Command-Line Tool]]
 
 **Engineering**
 - [[Architecture]]
+- [[Planned Architecture]]
+- [[Code Map]]
+- [[Overhead]]
 - [[Models and Privacy]]
 
 **Project**

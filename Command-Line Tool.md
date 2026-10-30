@@ -1,76 +1,114 @@
-The `carrel` command does everything the app does, with JSON output for scripts. v0.1 has the first commands; more arrive with each version.
+> This page is published from [`docs/guide/commands.md`](https://github.com/HannahARose/carrel/blob/dev/docs/guide/commands.md) in the repository. To change it, edit that file in a pull request.
 
-## Install from source
+Every command `carrel` has, and its options. `carrel help COMMAND` prints the same in the terminal. For what the parts mean, see the [User guide](User-Guide).
 
-```bash
-cargo install --path crates/carrel-cli
-```
+## For every command
 
-Or run it from a checkout with `cargo run --bin carrel -- <command>`.
+| Option | Effect |
+| --- | --- |
+| `--archive PATH` | The archive to use. Without it: the archive containing the current folder, then the one chosen with `carrel open` |
+| `--json` | One JSON value on standard output instead of a report, for scripts. Errors are `{"error": "…"}` on standard error |
 
-## Commands
+Exit status is `0` on success, `1` when the command failed, and `2` for a usage mistake. `carrel` with no command opens the interactive mode in a terminal, and prints the usage elsewhere.
+
+## Archives
 
 | Command | What it does |
 | --- | --- |
-| `carrel init [PATH] [--name NAME]` | Creates an archive (in the current folder if no path is given) and records its first history commit. `--allow-existing-files` creates it in a folder that already has files; they become uncataloged. Run inside an existing archive that has no history yet, such as one made by hand or by another program, it starts the history instead. |
-| `carrel open [PATH]` | Chooses the archive to use when you run commands outside one. With no path, shows the current choice. |
-| `carrel status` | Summarizes the archive: identity and format, items by kind, cards with problems, the latest change and who is writing. |
-| `carrel show ITEM` | Shows an item's card. `ITEM` is the item's identifier, or the path of the item or its card (relative to the current folder or the archive root). |
+| `carrel init [PATH] [--name NAME] [--allow-existing-files]` | Creates an archive in `PATH` (or the current folder) and starts its history. With `--allow-existing-files`, files already there become uncataloged items to ingest. Inside an archive that has no history yet, it starts the history. |
+| `carrel open [PATH]` | Chooses the archive commands use outside one; with no path, shows the choice. |
+| `carrel status` | Summarizes the archive: items by kind, cards with problems, names that won't work everywhere, **Structure** signals, the last change and backup, and who is writing. |
+| `carrel show ITEM` | Shows an item's card. `ITEM` is its identifier, or the path of the item or its card. |
 | `carrel log [-n COUNT]` | Lists recorded changes, newest first. |
-| `carrel ingest PATH... [--each \| --whole] [--dry-run]` | Proposes filing files and folders. Each argument is one item, and `--each` makes each entry in a folder its own item (folders named Downloads, Desktop or Inbox ask which you mean). For every new item it reads the text, drafts a card with the best text model available, and chooses a collection: your routing rules first, then the model, one level at a time, asked twice; poor or uncertain fits go to Holding. Each result is saved as a proposal for `carrel review`, and nothing moves until one is approved. Exact duplicates of archived items, or of others in the batch, are reported instead of proposed. `--dry-run` shows the plan without saving it. |
-| `carrel review [--all]`, `carrel review show ID`, `carrel review reject ID...` | Lists proposals to file items, grouped by where they'd go, with their confidence; shows one (the card it would write, the destination and why); or rejects them, leaving the items where they are. IDs can be shortened to their last 8 characters, as the list shows them. Approving and holding arrive with filing. |
-| `carrel providers` | Lists the providers on this device (text models and text extraction), what each offers, and which Carrel would use. Providers are programs named `carrel-provider-<name>` beside `carrel` or on `PATH`; see [docs/providers.md](https://github.com/HannahARose/carrel/blob/dev/docs/providers.md). |
-| `carrel --version` | Prints the version and the archive format it writes. |
+| `carrel undo CHANGE` | Undoes a change with a new change that reverses it. `CHANGE` is its identifier from `carrel log`, or its start. The change that created the history can't be undone. |
+| `carrel rename ITEM [NEW_NAME]` | Renames an item and its card together, and updates links to it. Without a new name, uses the portable name `carrel status` suggests. Can be undone. |
+| `carrel collection new PATH [--description TEXT] [--tag NAME=MEANING]...` | Creates a collection with a design document to fill in. `PATH` is a name, or `Parent/Name` inside an existing collection. |
 
-## Providers on a Mac
+## Ingest
 
-`carrel-provider-apple` gives Carrel Apple's native tools: so far, Apple's on-device model, PDF text through PDFKit, and OCR for images and scans through Vision. Build and install it from the repository:
-
-```bash
-swift build -c release --package-path apple/CarrelProviders --product carrel-provider-apple
-```
-
-```bash
-cp apple/CarrelProviders/.build/release/carrel-provider-apple ~/.cargo/bin/
-```
-
-Then `carrel providers` lists it. Release builds will include it (#46).
-
-## Local open models (any platform)
-
-`carrel-provider-llama` runs open models through llama.cpp on macOS, Linux and Windows. Building it needs `cmake` (`brew install cmake` on a Mac):
-
-```bash
-cargo install --path crates/carrel-provider-llama --locked
-```
-
-Put a `.gguf` model in Carrel's models folder (`~/Library/Application Support/Carrel/models` on macOS, `~/.config/carrel/models` elsewhere, or `CARREL_MODELS_DIR`); `carrel providers` then lists it. A small instruct model such as Qwen2.5 0.5B Instruct (about 470 MB) is enough to try it. On a Mac with Apple Intelligence, Apple's model stays first (priority 100 against 50), and llama.cpp takes over what it can't handle.
-
-## Which archive
-
-Commands use, in order:
-
-1. `--archive PATH`;
-2. the archive containing the current folder;
-3. the archive chosen with `carrel open`.
-
-## Output for scripts
-
-Add `--json` to any command for one JSON value on standard output. On failure, `--json` prints `{"error": "…"}` to standard error.
-
-| Exit status | Meaning |
+| Command | What it does |
 | --- | --- |
-| 0 | Success |
-| 1 | The command failed (for example, no such item, or the archive is being changed by someone else) |
-| 2 | Usage mistake (unknown command or option) |
+| `carrel ingest PATH... [--each \| --whole]` | Adds files and folders to the intake queue, shows the plan, starts a worker in the background, and returns. Each argument is one item; `--each` makes each entry of a folder its own item, and `--whole` keeps a folder named like a pile (Downloads, Desktop, Inbox) as one. |
+| `carrel ingest --dry-run PATH...` | Shows the plan at once (items, kinds, duplicates, what's left out) without queueing anything or running a model. |
+| `carrel ingest --wait PATH...` | Queues the items and stays until they're drafted, with a progress bar, then reports each one: its text, card, destination and sensitivity. |
+| `carrel ingest --status` | Shows the worker and this device's queue, including items that failed. |
+| `carrel ingest --remove ID`, `--first ID`, `--retry ID` | Takes a waiting item off the queue, moves it to the front, or tries a failed one again. |
+| `carrel worker` | Drafts this device's queue until it's empty. Adding to the queue starts one in the background, so this is rarely run by hand. Set `CARREL_WORKER=off` to stop one starting by itself. |
 
-## What it keeps on this device
+## Review
 
-The CLI keeps two small files outside any archive, in `~/Library/Application Support/Carrel` on macOS or `~/.config/carrel` elsewhere (`$XDG_CONFIG_HOME` is respected). Set `CARREL_CONFIG_DIR` to use another folder, as the tests do.
+| Command | What it does |
+| --- | --- |
+| `carrel review [--all]` | Lists proposals waiting for review, by destination, with their confidence. `--all` includes those already decided. |
+| `carrel review show ID` | Shows a proposal: the card it would write, where it would go and why, how sensitive it is and why, any model that declined it, and what's left to settle. |
+| `carrel review approve ID... [--all-high]` | Files the items where proposed, as one history change. `--all-high` approves every high-confidence proposal that isn't sensitive. |
+| `carrel review hold ID...` | Files the items in Holding, to place later. |
+| `carrel review move-to ID COLLECTION` | Proposes another collection; the item is filed there when approved. |
+| `carrel review edit ID` | Opens the card in your editor, checks it when you save, and reopens it with the problems listed until it checks out. |
+| `carrel review reject ID...` | Rejects proposals; the items stay where they are. |
 
-- `identity.json`: this device's identifier and the person using it, created on first use and recorded in every history commit.
-- `cli.json`: the archive chosen with `carrel open`.
+Identifiers can be shortened to their last eight characters, as the list shows them.
 
-## Writing safely
+## Questions
 
-Commands that change an archive take the writer lock (`_System/writer.lock`, [FORMAT.md §8.4](https://github.com/HannahARose/carrel/blob/dev/FORMAT.md)) for as long as they write, so two programs never change it at once. `carrel status` shows who holds the lock. A lock file is only safe while one device uses the archive, so the CLI warns when an archive is in iCloud Drive or another synced folder.
+| Command | What it does |
+| --- | --- |
+| `carrel questions` | Lists the questions waiting for an answer, most items first. |
+| `carrel questions answer ID ANSWER...` | Answers a question: a sentence for what a term means, or a collection's path. Items waiting on a term are drafted again with the answer, which is saved to the glossary. |
+| `carrel questions dismiss ID` | Dismisses a question; its items stop waiting on it. |
+
+## Backups
+
+Backups need [Kopia](https://kopia.io), beside `carrel` or on `PATH`.
+
+| Command | What it does |
+| --- | --- |
+| `carrel backup setup PATH [--description TEXT]` | Creates a Kopia repository at `PATH` or connects to the one there. The password is asked for once and kept in this device's keychain. |
+| `carrel backup now` | Takes a snapshot now. Each approved batch takes one anyway. |
+| `carrel backup list` | Lists snapshots, newest first, with the change each was taken with. |
+| `carrel backup verify [--percent N]` | Checks the repository, reading back `N`% of file contents (1% by default). |
+| `carrel backup restore ITEM [--at CHANGE] [--to FOLDER]` | Restores an item's contents as they were, into a new folder beside the archive. It never overwrites the item. |
+
+## Models and providers
+
+| Command | What it does |
+| --- | --- |
+| `carrel providers` | Lists the providers on this device (text models, text extraction) and which Carrel uses for each. |
+| `carrel models` | Lists the models Carrel can download, with size, memory needed and license, and the models already downloaded. |
+| `carrel models download NAME [--yes]` | Downloads a model after showing its size and license and asking; `--yes` skips the question. The file is checked against the checksum Carrel ships with. |
+| `carrel models remove NAME [--yes]` | Deletes a downloaded model, after asking. |
+
+## Settings
+
+| Command | What it does |
+| --- | --- |
+| `carrel settings` | Lists this device's preferences and the archive's shared settings. |
+| `carrel settings set KEY VALUE` | Changes one. `picker` and `editor` are this device's (an empty value clears them). `ingest.originals`, `signals.crowded_items` and `outside_edits` are shared by every device, and each change can be undone from History. |
+
+## The interactive mode
+
+`carrel` with no command (or `carrel tui`) opens it. The screens are numbered, and `?` shows every key.
+
+| Key | Screen |
+| --- | --- |
+| `1` | **Status**: what `carrel status` shows, and what's waiting for you |
+| `2` | **Review**: `a` approve, `h` hold, `m` move, `e` edit, `x` reject, `Space` mark, `A` approve all high-confidence |
+| `3` | **Questions**: `Enter` to answer, `d` to dismiss |
+| `4` | **Browse**: collections and items; `/` to search |
+| `5` | **History**: `u` to undo the chosen change |
+| `6` | **Ingest**: the queue; `x` remove, `t` to the front, `r` retry |
+| `7` | **Settings**: `Enter` to change the chosen setting |
+
+`i` on any screen chooses files to ingest. `Ctrl-R` reads everything again, and `q` quits; the worker keeps going.
+
+## Environment
+
+| Variable | Effect |
+| --- | --- |
+| `CARREL_CONFIG_DIR` | Where Carrel keeps this device's files, instead of the default (see the [User guide](User-Guide#what-carrel-keeps-on-this-device)) |
+| `CARREL_MODELS_DIR` | Where local models are kept |
+| `CARREL_WORKER=off` | Never start a worker in the background |
+| `CARREL_OCR_LANGUAGES` | Tesseract's languages for OCR, such as `eng+deu` |
+| `VISUAL`, `EDITOR` | The editor for cards, unless the `editor` setting is set |
+| `NO_COLOR` | Draw the interactive mode without color |
+| `KOPIA_PASSWORD` | The backup password, for scripts; Kopia then doesn't store it |
