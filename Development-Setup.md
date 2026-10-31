@@ -1,4 +1,4 @@
-# Development Setup
+> This page is published from [`docs/dev/development-setup.md`](https://github.com/HannahARose/carrel/blob/dev/docs/dev/development-setup.md) in the repository. To change it, edit that file in a pull request.
 
 How to set up a Mac to build and work on Carrel. Steps marked **later** are only needed once the issue named next to them lands; this page is updated as they do.
 
@@ -25,7 +25,7 @@ sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
 sudo xcodebuild -license accept
 ```
 
-3. Check: `xcodebuild -version` prints Xcode 27, and `swift --version` prints Swift 6.4 or later.
+To check: `xcodebuild -version` prints Xcode 27, and `swift --version` prints Swift 6.4 or later.
 
 ## 2. GitHub CLI and the repository
 
@@ -43,7 +43,7 @@ gh auth setup-git
 
 `gh auth setup-git` lets plain `git push` over HTTPS use your GitHub CLI login. To work with the project board from the CLI, and to push changes to GitHub Actions workflows, also run `gh auth refresh -s project,workflow`.
 
-Clone the repository. The default branch is `dev`; see [[Development Workflow]] for branches.
+Clone the repository. The default branch is `dev`; see the wiki's [Development Workflow](https://github.com/HannahARose/carrel/wiki/Development-Workflow) page for branches.
 
 ```bash
 gh repo clone HannahARose/carrel
@@ -103,17 +103,17 @@ RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --document-private-it
 cargo run --bin carrel -- --version
 ```
 
-`cargo fmt --all` fixes formatting. To try the CLI without touching your own identity and settings, set `CARREL_CONFIG_DIR` to a scratch folder (see [[Command-Line Tool]]). The workspace has three crates under `crates/`: `carrel-core` (the library), `carrel-cli` (the `carrel` binary) and `carrel-ffi` (Swift bindings).
+`cargo fmt --all` fixes formatting. To try the CLI without touching your own identity and settings, set `CARREL_CONFIG_DIR` to a scratch folder (see [Commands](Command-Line-Tool)). The workspace has three crates under `crates/`: `carrel-core` (the library), `carrel-cli` (the `carrel` binary) and `carrel-ffi` (Swift bindings).
 
 ### The Swift package
 
-`apple/CarrelKit` is a Swift package over the core: `CarrelFFI.xcframework` (built from `crates/carrel-ffi` with UniFFI), the generated Swift bindings, Swift tests, and `CarrelPoC`, a minimal SwiftUI app. The framework and bindings are built, not committed, so build them first and again after changing `carrel-ffi`:
+`apple/CarrelKit` is a Swift package over the core: `CarrelFFI.xcframework` (built from `crates/carrel-ffi` with UniFFI), the generated Swift bindings, Swift tests, and `CarrelPoC`, a minimal SwiftUI app. The framework is built, not committed, so build it first and again after changing `carrel-ffi`:
 
 ```bash
 PROFILE=dev scripts/build-xcframework.sh
 ```
 
-Leave out `PROFILE=dev` for a smaller, optimized release build. Then, from `apple/CarrelKit`:
+It builds `carrel-ffi` for macOS, iOS and the iOS Simulator, Apple silicon only, and stops with the `rustup target add` command if a target is missing. Leave out `PROFILE=dev` for a smaller, optimized release build. Then, from `apple/CarrelKit`:
 
 ```bash
 swift test
@@ -125,6 +125,24 @@ swift run CarrelPoC ../../fixtures/sample-archive
 
 ```bash
 xcodebuild -scheme CarrelKit -destination 'generic/platform=iOS Simulator' -derivedDataPath .build/xcode build
+```
+
+The generated Swift bindings, in `apple/CarrelKit/Sources/CarrelKit/Generated`, are committed. `scripts/build-xcframework.sh` regenerates them. To regenerate only the bindings, which needs no Apple targets, run:
+
+```bash
+scripts/generate-bindings.sh
+```
+
+Commit the result with the change to `carrel-ffi`. CI regenerates them and fails if they differ from what's committed.
+
+The Swift under `apple/` is formatted with swift-format, which comes with Xcode, using the settings in `.swift-format` at the repository root. The generated bindings are left as they are. To format, and to check as CI does:
+
+```bash
+scripts/swift-format.sh
+```
+
+```bash
+scripts/swift-format.sh --check
 ```
 
 `apple/CarrelProviders` is the Apple provider (`carrel-provider-apple`), a separate Swift package that needs no Rust build: run `swift test` there. `CARREL_TEST_APPLE_PROVIDER=<path to the built program> cargo test -p carrel-core --test apple_provider` tests it through the provider protocol, as CI does.
@@ -153,8 +171,8 @@ gh auth status
 | `zizmor` and `actionlint` (workflow checks: `zizmor .` and `actionlint`) | `brew install zizmor actionlint` | [#40](https://github.com/HannahARose/carrel/issues/40) |
 | `cmake` (builds llama.cpp for `carrel-provider-llama`; its tests take a model folder in `CARREL_TEST_LLAMA_MODELS`) | `brew install cmake` | [#87](https://github.com/HannahARose/carrel/issues/87) |
 | `typos`, `markdownlint-cli2` and `lychee` (docs checks: `typos`, `markdownlint-cli2`, `lychee --offline README.md FORMAT.md`) | `brew install typos-cli markdownlint-cli2 lychee` | [#41](https://github.com/HannahARose/carrel/issues/41) |
-| `uniffi-bindgen` (Swift bindings) | built from the workspace by `scripts/build-xcframework.sh` | [#20](https://github.com/HannahARose/carrel/issues/20) |
-| SwiftLint | `brew install swiftlint` | [#44](https://github.com/HannahARose/carrel/issues/44) |
+| `uniffi-bindgen` (Swift bindings) | built from the workspace by `scripts/generate-bindings.sh` | [#20](https://github.com/HannahARose/carrel/issues/20) |
+| swift-format (Swift style: `scripts/swift-format.sh`) | comes with Xcode | [#44](https://github.com/HannahARose/carrel/issues/44) |
 | Kopia (backups) | `brew install kopia` | [#32](https://github.com/HannahARose/carrel/issues/32), v0.2 |
 | A local MLX model (about 15–20 GB) | downloaded by Carrel's model settings | [#24](https://github.com/HannahARose/carrel/issues/24), v0.2 |
 
