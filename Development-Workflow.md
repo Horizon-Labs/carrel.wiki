@@ -7,7 +7,7 @@ All project management happens on GitHub.
 | **Issues** | Bugs, features, tasks, research and open questions, using the issue forms. Each roadmap phase has an epic; work items are its sub-issues. |
 | **Labels** | `type:` (bug, feature, docs, task, question, research, epic), `area:` (part of Carrel), `priority:` (p0–p2), `status:` (needs design, blocked) |
 | **Milestones** | One per version (v0.1 … v2.0); see [[Roadmap]] |
-| **Project board** | [Carrel](https://github.com/users/HannahARose/projects/2): Status (Backlog, Ready, In progress, In review, Done), Priority, Size and Milestone, with All issues, Board, Roadmap and Road to 1.0 views |
+| **Project board** | [Carrel](https://github.com/orgs/Horizon-Labs/projects/1): Status (Backlog, Ready, In progress, In review, Done), Priority, Size and Milestone, with All issues, Board, Roadmap and Road to 1.0 views |
 | **Pull requests** | Every change, linked to its issue |
 | **Wiki** | Design and reference documentation (this wiki) |
 | **GitHub Pages** | [Code documentation](https://horizon-labs.github.io/carrel/) for every crate, rebuilt from `dev` on each change |

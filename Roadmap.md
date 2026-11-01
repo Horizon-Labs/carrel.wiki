@@ -1,6 +1,6 @@
 # Roadmap
 
-Each version is a [milestone](https://github.com/Horizon-Labs/carrel/milestones) with an epic issue; progress is on the [project board](https://github.com/users/HannahARose/projects/2). Version numbers follow the rules in [[Development Workflow#versioning]].
+Each version is a [milestone](https://github.com/Horizon-Labs/carrel/milestones) with an epic issue; progress is on the [project board](https://github.com/orgs/Horizon-Labs/projects/1). Version numbers follow the rules in [[Development Workflow#versioning]].
 
 ## Toward 1.0
 
