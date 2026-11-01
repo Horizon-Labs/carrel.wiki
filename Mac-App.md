@@ -1,4 +1,4 @@
-> This page is published from [`docs/guide/mac-app.md`](https://github.com/HannahARose/carrel/blob/dev/docs/guide/mac-app.md) in the repository. To change it, edit that file in a pull request.
+> This page is published from [`docs/guide/mac-app.md`](https://github.com/Horizon-Labs/carrel/blob/dev/docs/guide/mac-app.md) in the repository. To change it, edit that file in a pull request.
 
 Carrel for Mac is a native app over the same archive, and the same core, as the `carrel` command and its interactive mode. It has the interactive mode's screens in a window's sidebar, adds items by dragging, shows previews of what you've filed, and comes with a background agent that keeps working while the app is closed. If you haven't used Carrel yet, [Getting started](Getting-Started) explains the ideas; the [User guide](User-Guide) explains each part in depth, and everything there applies to the app too.
 
@@ -12,7 +12,7 @@ Until v1.0 there are two ways to get it. **Signed and notarized builds**, which 
 
 Every push to `dev` builds the app. To download the latest:
 
-1. Open the repository's [Actions](https://github.com/HannahARose/carrel/actions/workflows/ci.yml?query=branch%3Adev), and choose the newest successful run on `dev`.
+1. Open the repository's [Actions](https://github.com/Horizon-Labs/carrel/actions/workflows/ci.yml?query=branch%3Adev), and choose the newest successful run on `dev`.
 2. Under **Artifacts**, download **Carrel**. It's a zip holding `Carrel.app`, kept for 30 days. You need to be signed in to GitHub to download it.
 3. Unzip it and move `Carrel.app` to Applications.
 
@@ -32,7 +32,7 @@ You need Xcode 26, Rust and a clone of the repository, as in [Getting started](G
 PROFILE=dev scripts/build-xcframework.sh
 ```
 
-Then open `apple/CarrelApp/CarrelApp.xcodeproj` in Xcode and run the **Carrel** scheme (⌘R). It's signed to run on your own Mac; to sign with your own team instead, choose it under Signing & Capabilities. [The app's README](https://github.com/HannahARose/carrel/blob/dev/apple/CarrelApp/README.md) has the details.
+Then open `apple/CarrelApp/CarrelApp.xcodeproj` in Xcode and run the **Carrel** scheme (⌘R). It's signed to run on your own Mac; to sign with your own team instead, choose it under Signing & Capabilities. [The app's README](https://github.com/Horizon-Labs/carrel/blob/dev/apple/CarrelApp/README.md) has the details.
 
 ### Models and Kopia
 

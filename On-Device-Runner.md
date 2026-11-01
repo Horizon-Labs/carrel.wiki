@@ -1,10 +1,10 @@
-> This page is published from [`docs/dev/on-device-runner.md`](https://github.com/HannahARose/carrel/blob/dev/docs/dev/on-device-runner.md) in the repository. To change it, edit that file in a pull request.
+> This page is published from [`docs/dev/on-device-runner.md`](https://github.com/Horizon-Labs/carrel/blob/dev/docs/dev/on-device-runner.md) in the repository. To change it, edit that file in a pull request.
 
-GitHub's hosted Macs have no Apple Intelligence and too little memory for local models, so the tests that need them, and the weekly model benchmark, run on the owner's Mac, registered as a self-hosted runner. The design is `docs/design/on-device-ci.md`; the workflow is [`.github/workflows/on-device.yml`](https://github.com/HannahARose/carrel/blob/dev/.github/workflows/on-device.yml).
+GitHub's hosted Macs have no Apple Intelligence and too little memory for local models, so the tests that need them, and the weekly model benchmark, run on the owner's Mac, registered as a self-hosted runner. The design is `docs/design/on-device-ci.md`; the workflow is [`.github/workflows/on-device.yml`](https://github.com/Horizon-Labs/carrel/blob/dev/.github/workflows/on-device.yml).
 
 | Job | When | What |
 | --- | --- | --- |
-| On-device tests | every push to `dev` that changes code, and by hand | [`scripts/on-device-tests.sh`](https://github.com/HannahARose/carrel/blob/dev/scripts/on-device-tests.sh): the Apple provider with its on-device model, the llama.cpp provider with a real model, and a five-item benchmark with every installed model |
+| On-device tests | every push to `dev` that changes code, and by hand | [`scripts/on-device-tests.sh`](https://github.com/Horizon-Labs/carrel/blob/dev/scripts/on-device-tests.sh): the Apple provider with its on-device model, the llama.cpp provider with a real model, and a five-item benchmark with every installed model |
 | Benchmark | Sundays at 03:00, and by hand | `carrel bench` over the whole test set, compared with the last scheduled or manual run |
 
 The jobs never run for pull requests, so code nobody has reviewed never runs on the Mac. CI's workflow audit fails any workflow that names the runner's label and runs on pull requests.

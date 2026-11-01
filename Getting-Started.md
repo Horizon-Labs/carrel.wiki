@@ -1,4 +1,4 @@
-> This page is published from [`docs/guide/getting-started.md`](https://github.com/HannahARose/carrel/blob/dev/docs/guide/getting-started.md) in the repository. To change it, edit that file in a pull request.
+> This page is published from [`docs/guide/getting-started.md`](https://github.com/Horizon-Labs/carrel/blob/dev/docs/guide/getting-started.md) in the repository. To change it, edit that file in a pull request.
 
 This walks you from nothing to your first files filed in a Carrel archive, in about twenty minutes. It uses the `carrel` command-line tool and its interactive mode. On a Mac you can do the same in the Mac app, which shares the archive with them: see [The Mac app](Mac-App). For what each part means and everything else Carrel does, see the [User guide](User-Guide).
 
@@ -13,7 +13,7 @@ You don't file things by hand. You give Carrel files, and it reads each one, dra
 Until the first release with downloads (v0.2), install from the source. On a Mac you need [Homebrew](https://brew.sh), Rust (`brew install rustup`, then `rustup toolchain install stable`) and Xcode for the Apple provider. On Linux or Windows, Rust is enough.
 
 ```bash
-git clone --branch dev https://github.com/HannahARose/carrel ~/Code/carrel-dev
+git clone --branch dev https://github.com/Horizon-Labs/carrel ~/Code/carrel-dev
 ```
 
 ```bash
@@ -54,7 +54,7 @@ carrel models
 carrel models download gemma-4-e4b
 ```
 
-On a Mac with Apple Intelligence, Apple's model is already there and is the fastest, but on its own it doesn't meet the [benchmark](https://github.com/HannahARose/carrel/blob/dev/docs/bench/README.md)'s bar: it declines some documents, health records especially, and routes less well. With a recommended model installed too, Carrel passes it what Apple's model declines.
+On a Mac with Apple Intelligence, Apple's model is already there and is the fastest, but on its own it doesn't meet the [benchmark](https://github.com/Horizon-Labs/carrel/blob/dev/docs/bench/README.md)'s bar: it declines some documents, health records especially, and routes less well. With a recommended model installed too, Carrel passes it what Apple's model declines.
 
 For backups, install [Kopia](https://kopia.io) too (`brew install kopia` on a Mac).
 

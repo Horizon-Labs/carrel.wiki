@@ -1,4 +1,4 @@
-> This page is published from [`docs/guide/editors.md`](https://github.com/HannahARose/carrel/blob/dev/docs/guide/editors.md) in the repository. To change it, edit that file in a pull request.
+> This page is published from [`docs/guide/editors.md`](https://github.com/Horizon-Labs/carrel/blob/dev/docs/guide/editors.md) in the repository. To change it, edit that file in a pull request.
 
 Search the archive and read cards without leaving your editor. The Neovim plugin (`editors/nvim`) and the Emacs package (`editors/emacs/carrel.el`) come with Carrel and are versioned with it. Both run the `carrel` program and read its `--json` output ([Commands](Command-Line-Tool#archives)), so they search exactly as `carrel search` does, words, meaning and filters alike, and need nothing else running.
 
@@ -25,7 +25,7 @@ With [lazy.nvim](https://github.com/folke/lazy.nvim):
 
 ```lua
 {
-  "HannahARose/carrel",
+  "Horizon-Labs/carrel",
   cmd = { "CarrelSearch", "CarrelShow", "CarrelIndex" },
   config = function(plugin)
     vim.opt.rtp:append(plugin.dir .. "/editors/nvim")
@@ -39,7 +39,7 @@ With [packer.nvim](https://github.com/wbthomason/packer.nvim):
 
 ```lua
 use({
-  "HannahARose/carrel",
+  "Horizon-Labs/carrel",
   rtp = "editors/nvim",
   config = function()
     require("carrel").setup({})
@@ -50,7 +50,7 @@ use({
 By hand, link the folder into a package from a clone of the repository:
 
 ```bash
-git clone https://github.com/HannahARose/carrel ~/src/carrel
+git clone https://github.com/Horizon-Labs/carrel ~/src/carrel
 ```
 
 ```bash
@@ -107,7 +107,7 @@ On Emacs 30, `use-package` can fetch it itself:
 
 ```elisp
 (use-package carrel
-  :vc (:url "https://github.com/HannahARose/carrel" :lisp-dir "editors/emacs")
+  :vc (:url "https://github.com/Horizon-Labs/carrel" :lisp-dir "editors/emacs")
   :bind (("C-c a s" . carrel-search)
          ("C-c a c" . carrel-show)))
 ```
@@ -116,7 +116,7 @@ With [straight.el](https://github.com/radian-software/straight.el):
 
 ```elisp
 (straight-use-package
- '(carrel :type git :host github :repo "HannahARose/carrel"
+ '(carrel :type git :host github :repo "Horizon-Labs/carrel"
           :files ("editors/emacs/carrel.el")))
 ```
 
@@ -142,4 +142,4 @@ Neither plugin changes the archive: they search, show cards and open files. Edit
 
 ## Testing the plugins
 
-`editors/test/run.sh` tests both, with `nvim --headless` and with ERT under `emacs --batch`, against a fake `carrel` that prints fixture JSON. It also byte-compiles `carrel.el` with warnings as errors and runs `checkdoc`, and `package-lint` when it's installed. CI runs it on Ubuntu with Neovim and Emacs from apt. See [editors/test](https://github.com/HannahARose/carrel/blob/dev/editors/test/README.md).
+`editors/test/run.sh` tests both, with `nvim --headless` and with ERT under `emacs --batch`, against a fake `carrel` that prints fixture JSON. It also byte-compiles `carrel.el` with warnings as errors and runs `checkdoc`, and `package-lint` when it's installed. CI runs it on Ubuntu with Neovim and Emacs from apt. See [editors/test](https://github.com/Horizon-Labs/carrel/blob/dev/editors/test/README.md).

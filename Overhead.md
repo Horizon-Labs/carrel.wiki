@@ -1,4 +1,4 @@
-> This page is published from [`docs/dev/overhead.md`](https://github.com/HannahARose/carrel/blob/dev/docs/dev/overhead.md) in the repository. To change it, edit that file in a pull request.
+> This page is published from [`docs/dev/overhead.md`](https://github.com/Horizon-Labs/carrel/blob/dev/docs/dev/overhead.md) in the repository. To change it, edit that file in a pull request.
 
 Carrel splits its work across separate programs: providers for models and text extraction, a network helper, Kopia for backups, and a background worker. This page measures what that costs in time, memory and disk, and says where it matters and where it doesn't. The [Architecture](Architecture) page explains why the parts are separate.
 
@@ -85,7 +85,7 @@ The figures above don't depend on an archive's size. What does is measured by th
 | Parsing 100,000 cards | 4.4 s | 44 µs |
 | Reading a history of 100,000 changes | 1.8 s | 18 µs |
 
-Every one grows in step with the archive, without a jump at any size. At a million items, searching by meaning by brute force takes about a second, and building the word index, done once per search process, about thirty: those are the two to watch, and the reason [`Neighbours`](https://hrose.me/carrel/carrel_core/index/trait.Neighbours.html) leaves room for an approximate index.
+Every one grows in step with the archive, without a jump at any size. At a million items, searching by meaning by brute force takes about a second, and building the word index, done once per search process, about thirty: those are the two to watch, and the reason [`Neighbours`](https://horizon-labs.github.io/carrel/carrel_core/index/trait.Neighbours.html) leaves room for an approximate index.
 
 ## Measuring it again
 

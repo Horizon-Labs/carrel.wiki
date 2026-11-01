@@ -1,4 +1,4 @@
-> This page is published from [`docs/guide/user-guide.md`](https://github.com/HannahARose/carrel/blob/dev/docs/guide/user-guide.md) in the repository. To change it, edit that file in a pull request.
+> This page is published from [`docs/guide/user-guide.md`](https://github.com/Horizon-Labs/carrel/blob/dev/docs/guide/user-guide.md) in the repository. To change it, edit that file in a pull request.
 
 How Carrel works, and how to use each part of it. If you haven't used Carrel yet, start with [Getting started](Getting-Started); every command and key is in [Commands](Command-Line-Tool). The Mac app, its screens and its agent are in [The Mac app](Mac-App).
 
@@ -18,7 +18,7 @@ Archive/
   _System/                   settings, rules, the glossary, queues, history, manifests
 ```
 
-The precise layout is the archive format, specified in [FORMAT.md](https://github.com/HannahARose/carrel/blob/dev/FORMAT.md). It's meant to outlast Carrel.
+The precise layout is the archive format, specified in [FORMAT.md](https://github.com/Horizon-Labs/carrel/blob/dev/FORMAT.md). It's meant to outlast Carrel.
 
 ### Items and cards
 
@@ -281,7 +281,7 @@ In the interactive mode, Status shows the index's state, and Settings' **Search 
 
 To switch the archive to another model, run `carrel index model NAME` (`carrel index model` alone lists the models this device can embed with). A provider on this device must offer the model. The new model's index is built beside the old one, with a progress bar, and search keeps using the old one until the new one is complete. Then the archive switches, on every device: `embedding.model` changes and the old index is removed. The switch is recorded in the archive's settings as soon as it starts, so every device's `carrel index status` shows how far it's got. If it's interrupted, running the same command again carries on. To give up a switch part way, run `carrel index model` with the archive's current model. A device without a provider for the new model searches by words once the switch is done, and says why.
 
-Switching re-embeds the whole archive, on every device that searches it, so it's worth doing only for a reason: a model that finds your things better, or one that every device you search from can run. The benchmark's findability test ([docs/bench](https://github.com/HannahARose/carrel/blob/dev/docs/bench/README.md)) compares the models on offer.
+Switching re-embeds the whole archive, on every device that searches it, so it's worth doing only for a reason: a model that finds your things better, or one that every device you search from can run. The benchmark's findability test ([docs/bench](https://github.com/Horizon-Labs/carrel/blob/dev/docs/bench/README.md)) compares the models on offer.
 
 ### Related items
 
@@ -451,7 +451,7 @@ Carrel never sends your files anywhere. Everything it does with them runs on you
 | `extract` | PDF text, the details of 3MF, G-code, STEP and IGES files, and OCR through [Tesseract](https://tesseract-ocr.github.io) if it's installed | Any platform |
 | `cad` | STEP and IGES models measured and drawn through [OpenCascade](https://dev.opencascade.org); optional, built from source | Any platform with OpenCascade |
 
-`carrel providers` shows what this device has and which is used for what; the best available is chosen, and the next is tried when one can't help. `carrel models` lists models you can download, with their size, the memory they need and their license, and marks the ones the benchmark recommends: Qwen3.5 4B for 8 GB of memory, Gemma 4 E4B for 16 GB or more ([results](https://github.com/HannahARose/carrel/blob/dev/docs/bench/README.md)). It downloads one only when you ask: `carrel models download NAME` for llama.cpp, or `--format mlx` for the MLX provider. An MLX model is loaded on its first request and unloaded after five idle minutes. `carrel formats` lists the file types this device reads, and the ones it couldn't: each device keeps a count of them by type and reason (no reader, the reader failed, or read but empty) in `unreadable.json` in Carrel's folder, without file names, so you can share it. An ingest that meets one says so. The only Carrel program that goes online is `carrel-fetch`, which downloads models and logs every request to `logs/network.log` on this device.
+`carrel providers` shows what this device has and which is used for what; the best available is chosen, and the next is tried when one can't help. `carrel models` lists models you can download, with their size, the memory they need and their license, and marks the ones the benchmark recommends: Qwen3.5 4B for 8 GB of memory, Gemma 4 E4B for 16 GB or more ([results](https://github.com/Horizon-Labs/carrel/blob/dev/docs/bench/README.md)). It downloads one only when you ask: `carrel models download NAME` for llama.cpp, or `--format mlx` for the MLX provider. An MLX model is loaded on its first request and unloaded after five idle minutes. `carrel formats` lists the file types this device reads, and the ones it couldn't: each device keeps a count of them by type and reason (no reader, the reader failed, or read but empty) in `unreadable.json` in Carrel's folder, without file names, so you can share it. An ingest that meets one says so. The only Carrel program that goes online is `carrel-fetch`, which downloads models and logs every request to `logs/network.log` on this device.
 
 ## Settings
 

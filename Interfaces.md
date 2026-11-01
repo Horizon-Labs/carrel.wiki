@@ -1,4 +1,4 @@
-> This page is published from [`docs/dev/interfaces.md`](https://github.com/HannahARose/carrel/blob/dev/docs/dev/interfaces.md) in the repository. To change it, edit that file in a pull request.
+> This page is published from [`docs/dev/interfaces.md`](https://github.com/Horizon-Labs/carrel/blob/dev/docs/dev/interfaces.md) in the repository. To change it, edit that file in a pull request.
 
 Every interface is fully capable ([Architecture](Architecture), idea 4): anything Carrel can do is available from the command line, the interactive mode and the app, on every platform each runs on, wherever the interface and platform make it possible. This page is the record of where each capability stands, and of the deviations that are allowed. It's kept up to date with each change that adds a capability or closes a gap.
 

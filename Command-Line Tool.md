@@ -1,4 +1,4 @@
-> This page is published from [`docs/guide/commands.md`](https://github.com/HannahARose/carrel/blob/dev/docs/guide/commands.md) in the repository. To change it, edit that file in a pull request.
+> This page is published from [`docs/guide/commands.md`](https://github.com/Horizon-Labs/carrel/blob/dev/docs/guide/commands.md) in the repository. To change it, edit that file in a pull request.
 
 Every command `carrel` has, and its options. `carrel help COMMAND` prints the same in the terminal. For what the parts mean, see the [User guide](User-Guide).
 
