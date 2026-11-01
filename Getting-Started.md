@@ -1,6 +1,6 @@
 > This page is published from [`docs/guide/getting-started.md`](https://github.com/HannahARose/carrel/blob/dev/docs/guide/getting-started.md) in the repository. To change it, edit that file in a pull request.
 
-This walks you from nothing to your first files filed in a Carrel archive, in about twenty minutes. It uses the `carrel` command-line tool and its interactive mode; the Mac app comes in v0.5. For what each part means and everything else Carrel does, see the [User guide](User-Guide).
+This walks you from nothing to your first files filed in a Carrel archive, in about twenty minutes. It uses the `carrel` command-line tool and its interactive mode. On a Mac you can do the same in the Mac app, which shares the archive with them: see [The Mac app](Mac-App). For what each part means and everything else Carrel does, see the [User guide](User-Guide).
 
 ## What Carrel does
 
@@ -149,4 +149,5 @@ From then on, each approved batch takes a snapshot.
 
 - The [User guide](User-Guide) explains each part in more depth: sensitivity, questions, renaming, settings and more.
 - The [Commands](Command-Line-Tool) page lists every command and option.
+- [The Mac app](Mac-App) covers getting the app, its screens and its background agent.
 - To contribute, start with the [Architecture](Architecture) page.
